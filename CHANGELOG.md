@@ -1,4 +1,10 @@
-## Aktueller Quellstand: 0.1.2 (unveröffentlicht)
+## Aktueller Quellstand: 0.1.5 (unveröffentlicht)
+
+- Ambient-Timer merken Texte nur vor; die nächste gültige manuelle RP-Aktion kann den vorgemerkten Text statt der Zauberansage ausgeben. Einstellungswechsel verwerfen alte Timer und Vormerkungen.
+- Modernes C_ChatInfo bevorzugt, Legacy-Fallback nur bei fehlender API; Chatkanal, Textlänge und Emote-Markierung validiert.
+- Lua-Regressionstests für Timer, manuelle Ausgabe und Chat-Schnittstelle ergänzt. Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: 0.1.2 (unveröffentlicht)
 
 - Version `0.1.2` entspricht der aktualisierten MagierRP.toc-Datei.
 
