@@ -34,9 +34,9 @@ end
 function addon.FlushPendingAmbient()
     if not pending or not addon.db or not addon.db.ambientEnabled then return false end
     if not addon.db.ambientInCombat and UnitAffectingCombat and UnitAffectingCombat("player") then return false end
-    pending = false
     local line = addon.AmbientText()
     if not line or not addon.SendText(line) then return false end
+    pending = false
     addon.StartCooldown()
     return true
 end
