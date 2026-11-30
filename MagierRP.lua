@@ -12,13 +12,13 @@ addon.ready = false
 function addon.TryAmbient(_, force)
     if force == nil then force = true end
     if not addon.ready or not addon.CooldownReady() then return false end
-    if not force and not addon.db.ambientEnabled then return false end
+    if not force then return addon.QueueAmbient() end
     if not addon.db.ambientInCombat and UnitAffectingCombat and UnitAffectingCombat("player") then return false end
     local _, class = UnitClass("player")
     if class ~= "MAGE" then return false end
-    if not force and math.random(100) > addon.db.ambientChance then return false end
     if math.random(100) > addon.db.textChance then return false end
     if not addon.SendText(addon.AmbientText()) then return false end
+    addon.ClearPendingAmbient()
     addon.StartCooldown(); return true
 end
 function addon.TryText(key)
@@ -28,7 +28,9 @@ function addon.TryText(key)
     if not addon.CooldownReady() then return false end
     if math.random(100) > addon.db.textChance then return false end
     local line = addon.BuildText(key)
-    if not line or not addon.SendText(line) then return false end
+    if not line then return false end
+    if addon.FlushPendingAmbient() then return true end
+    if not addon.SendText(line) then return false end
     addon.StartCooldown()
     return true
 end
@@ -40,7 +42,7 @@ frame:SetScript("OnEvent", function()
     local _, class = UnitClass("player")
     local version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("MagierRP", "Version"))
         or (GetAddOnMetadata and GetAddOnMetadata("MagierRP", "Version"))
-        or "0.1.2"
+        or "0.1.5"
     print("|cff69ccffMagierRP " .. version .. " geladen.|r /mrp help fuer Befehle.")
     if class ~= "MAGE" then
         print("|cff69ccffMagierRP:|r Kein Magier. Einstellungen verfuegbar, RP-Ausgabe deaktiviert.")
