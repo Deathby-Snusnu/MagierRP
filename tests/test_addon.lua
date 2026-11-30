@@ -49,6 +49,7 @@ local function newAddon(savedDatabase)
         sent = {},
         messages = {},
         frames = {},
+        timers = {},
         loaded = {},
     }
     local environment = {
@@ -103,6 +104,9 @@ local function newAddon(savedDatabase)
         return value == state.secretTarget
     end
     environment.GetTime = function() return state.now end
+    environment.C_Timer = { After = function(delay, callback)
+        state.timers[#state.timers + 1] = callback
+    end }
     environment.SendChatMessage = function(text, channel)
         state.sent[#state.sent + 1] = { text = text, channel = channel }
     end
@@ -192,21 +196,21 @@ test("localized text resolves targets and falls back for unavailable languages",
     contains(app.BuildText("ARCANE_INTELLECT"), "Anduin", "real friendly target")
 end)
 
-test("secret target names use localized placeholders and keep targeted pools", function()
+test("secret target names never leak and use localized non-target text", function()
     local _, app, state = newAddon()
     state.login()
     app.db.racialTextChance = 0
     state.target = state.secretTarget
     local locales = {
-        { language = "deDE", placeholder = "das Ziel" },
-        { language = "enUS", placeholder = "the target" },
-        { language = "frFR", placeholder = "la cible" },
+        { language = "deDE" },
+        { language = "enUS" },
+        { language = "frFR" },
     }
     for _, locale in ipairs(locales) do
         app.db.outputLanguage = locale.language
         for _, key in ipairs({ "ARCANE_INTELLECT", "FIREBALL" }) do
             local entry = app.localeData[locale.language].texts[key]
-            local expected = entry.ziel[1]:gsub("%%s", locale.placeholder)
+            local expected = entry.gruppe[1]
             local text = app.BuildText(key)
             equal(text, expected, locale.language .. " " .. key .. " secret target")
             assert(not text:find(state.secretTarget, 1, true), "secret target name leaked")
@@ -365,6 +369,50 @@ test("MusicRP repairs invalid saved settings", function()
     state.login()
     equal(app.db.musicEnabled,false)
     equal(app.db.musicChance,15)
+end)
+
+test("ambient timer never sends; explicit RP flushes one pending line", function()
+    local _, app, state = newAddon({ambientEnabled=true, ambientChance=100, textChance=100, cooldown=0})
+    state.login()
+    equal(#state.timers, 1)
+    state.timers[1]()
+    equal(#state.sent, 0)
+    app.AmbientText = function() return "Ambient sentinel" end
+    app.BuildText = function() return "Spell sentinel" end
+    equal(app.TryText("FIREBALL"), true)
+    equal(state.sent[1].text, "Ambient sentinel")
+    equal(app.TryText("FIREBALL"), true)
+    equal(state.sent[2].text, "Spell sentinel")
+    state.timers[2]()
+    app.db.ambientEnabled = false
+    app.ResetAmbientTimer()
+    state.timers[3]()
+    equal(#state.sent, 2)
+    app.db.ambientEnabled = true
+    app.ResetAmbientTimer()
+    equal(app.TryText("FIREBALL"), true)
+    equal(state.sent[3].text, "Spell sentinel")
+end)
+
+test("preferred modern chat API, input validation and no fallback on invalid channel", function()
+    local env, app, state = newAddon()
+    state.login()
+    local modern = {}
+    env.C_ChatInfo = { SendChatMessage = function(text, channel) modern[#modern+1] = {text, channel} end }
+    equal(app.SendText("* test *"), true)
+    equal(modern[1][1], "test")
+    equal(modern[1][2], "EMOTE")
+    equal(#state.sent, 0)
+    for _, bad in ipairs({"*", "**", "*broken", "a|b", "a\nb", string.rep("x", 256)}) do
+        equal(app.SendText(bad), false)
+    end
+    app.db.chatChannel = "PARTY"
+    equal(app.SendText("test"), false)
+    equal(#modern, 1)
+    env.C_ChatInfo = nil
+    env.SendChatMessage = nil
+    app.db.chatChannel = "SAY"
+    equal(app.SendText("test"), false)
 end)
 
 for _, item in ipairs(tests) do

@@ -17,9 +17,33 @@ function addon.AmbientText()
     return pool[math.random(#pool)]
 end
 
--- Zeitgesteuerte Ambient-Ausgaben mit Abbruch alter Timer nach Einstellungswechsel.
+-- Timer only mark pending RP; chat is sent by an explicit player RP action.
+local pending = false
+function addon.QueueAmbient()
+    if not addon.ready or not addon.db or not addon.db.ambientEnabled then return false end
+    local _, class = UnitClass("player")
+    if class ~= "MAGE" then return false end
+    if not addon.db.ambientInCombat and UnitAffectingCombat and UnitAffectingCombat("player") then return false end
+    if math.random(100) > addon.db.ambientChance then return false end
+    pending = true
+    return true
+end
+function addon.ClearPendingAmbient()
+    pending = false
+end
+function addon.FlushPendingAmbient()
+    if not pending or not addon.db or not addon.db.ambientEnabled then return false end
+    if not addon.db.ambientInCombat and UnitAffectingCombat and UnitAffectingCombat("player") then return false end
+    local line = addon.AmbientText()
+    if not line or not addon.SendText(line) then return false end
+    pending = false
+    addon.StartCooldown()
+    return true
+end
+-- Invalidate old timers and reminders whenever settings change.
 local generation = 0
 function addon.ResetAmbientTimer()
+    pending = false
     generation = generation + 1
     local current = generation
     if not addon.ready or not addon.db or not addon.db.ambientEnabled then return end
@@ -32,7 +56,7 @@ function addon.ResetAmbientTimer()
         local delay = math.random(min, max)
         C_Timer.After(delay, function()
             if current ~= generation or not addon.db.ambientEnabled then return end
-            if addon.TryAmbient then addon.TryAmbient(nil, false) end
+            addon.QueueAmbient()
             if current == generation and addon.db.ambientEnabled then Schedule() end
         end)
     end
