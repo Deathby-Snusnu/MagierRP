@@ -196,21 +196,21 @@ test("localized text resolves targets and falls back for unavailable languages",
     contains(app.BuildText("ARCANE_INTELLECT"), "Anduin", "real friendly target")
 end)
 
-test("secret target names use localized placeholders and keep targeted pools", function()
+test("secret target names never leak and use localized non-target text", function()
     local _, app, state = newAddon()
     state.login()
     app.db.racialTextChance = 0
     state.target = state.secretTarget
     local locales = {
-        { language = "deDE", placeholder = "das Ziel" },
-        { language = "enUS", placeholder = "the target" },
-        { language = "frFR", placeholder = "la cible" },
+        { language = "deDE" },
+        { language = "enUS" },
+        { language = "frFR" },
     }
     for _, locale in ipairs(locales) do
         app.db.outputLanguage = locale.language
         for _, key in ipairs({ "ARCANE_INTELLECT", "FIREBALL" }) do
             local entry = app.localeData[locale.language].texts[key]
-            local expected = entry.ziel[1]:gsub("%%s", locale.placeholder)
+            local expected = entry.gruppe[1]
             local text = app.BuildText(key)
             equal(text, expected, locale.language .. " " .. key .. " secret target")
             assert(not text:find(state.secretTarget, 1, true), "secret target name leaked")
