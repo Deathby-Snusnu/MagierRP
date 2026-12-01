@@ -1,4 +1,8 @@
-## 0.1.4: Mehrsprachige Zauber- und Ambient-Stimmen (Entwurf)
+## Aktueller Quellstand
+
+Die TOC deklariert Version `0.1.5` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
+
+## Historischer Quellstand 0.1.4: Mehrsprachige Zauber- und Ambient-Stimmen
 
 In der nächsten Entwicklungsstufe der RP-AddOn-Familie ergänzt `locales/<Sprache>/VoicesExpansion.lua` die bestehenden Textpools **additiv** in `deDE`, `enUS` und `frFR`. Die neue Datei wird erst nach `Texts.lua` und `Ambient.lua` geladen, damit die Tabellen bereits existieren. Eigene Textänderungen bleiben erhalten.
 
@@ -43,7 +47,7 @@ Texte und gespeicherte Einstellungen bleiben unverändert.
 
 MagierRP ist ein eigenständiges WoW-Rollenspiel-AddOn für die Klasse `MAGE`.
 Es bietet manuell aufgerufene Zauber- und Ambient-Texte in `deDE`, `enUS`
-und `frFR`. Die TOC deklariert Version `0.1.3`, Interface `16001` und die
+und `frFR`. Der damalige TOC-Stand war Version `0.1.3`, Interface `16001` und die
 charakterbezogene SavedVariable `MagierRP_CharacterDB`.
 
 ## Installation
