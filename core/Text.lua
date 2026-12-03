@@ -34,7 +34,7 @@ local hostileTarget = {
 local function SelectedTarget(key)
     if not UnitExists("target") then return nil end
     if friendlyTarget[key] then
-        if not UnitCanAssist("player", "target") then return nil end
+        if type(UnitCanAssist) ~= "function" or not UnitCanAssist("player", "target") then return nil end
         -- A self-buff must never speak an unrelated selected unit's name.
         local name = SafeUnitName("target")
         if type(UnitIsUnit) == "function" then
@@ -45,7 +45,8 @@ local function SelectedTarget(key)
         return name
     end
     if hostileTarget[key] then
-        if type(UnitCanAttack) == "function" and not UnitCanAttack("player", "target") then
+        if type(UnitIsUnit) == "function" and UnitIsUnit("target", "player") then return nil end
+        if type(UnitCanAttack) ~= "function" or not UnitCanAttack("player", "target") then
             return nil
         end
         return SafeUnitName("target")
@@ -57,8 +58,10 @@ function addon.BuildText(key)
     if not addon.availableLocales[lang] then lang = "deDE" end
     local entries = addon.localeData[lang] and addon.localeData[lang].texts
     local entry = (entries and entries[key]) or (addon.localeData.deDE.texts and addon.localeData.deDE.texts[key])
-    if type(entry) ~= "table" then return nil end
     local target = SelectedTarget(key)
+    local personal = addon.GetPersonalText(key, target)
+    if personal then return personal end
+    if type(entry) ~= "table" then return nil end
     local music = addon.ChooseMusicText and addon.ChooseMusicText(key)
     if music then return music end
     local pool = target and entry.ziel or entry.gruppe

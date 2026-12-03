@@ -462,6 +462,44 @@ test("ambient commands configure, cancel and restart without timer chat", functi
     equal(app.db.outputLanguage, "frFR")
 end)
 
+test("personal pools preserve settings and override music safely", function()
+    local personal = { FIREBALL = {ziel={"Treffer %s, 100%%!"}, gruppe={"Feuer bereit"}},
+        ICE_BLOCK={"*friert ein.*"}, PRIVATE_NOTE={"Eigene Szene"} }
+    local env, app, state = newAddon({personalTexts=personal, musicEnabled=true, musicChance=100})
+    state.login()
+    equal(app.db.personalTexts, personal)
+    state.target = "Ziel%1"
+    for _, lang in ipairs({"deDE","enUS","frFR"}) do
+        app.db.outputLanguage = lang
+        equal(app.BuildText("FIREBALL"), "Treffer Ziel%1, 100%!")
+    end
+    state.target = state.secretTarget
+    equal(app.BuildText("FIREBALL"), "Feuer bereit")
+    state.target = "Anduin"
+    state.canAttack = false
+    equal(app.BuildText("FIREBALL"), "Feuer bereit")
+    state.canAttack = true
+    app.db.personalTexts.ICE_BLOCK = {"%s", "*friert ein.*"}
+    equal(app.BuildText("ICE_BLOCK"), "*friert ein.*")
+    state.command("ICE_BLOCK")
+    equal(state.sent[#state.sent].channel, "EMOTE")
+    state.command("list")
+    contains(table.concat(state.messages,"\n"),"PRIVATE_NOTE")
+    state.command("PRIVATE_NOTE")
+    equal(state.sent[#state.sent].text,"Eigene Szene")
+    app.db.personalTexts.FIREBALL = {false, "", "*", "*broken", "a|b", "a\nb", string.rep("x",256), "%p"}
+    equal(app.BuildText("FIREBALL"), app.ChooseMusicText("FIREBALL"))
+    app.db.personalTexts.FIREBALL = {"%s"}
+    state.target = string.rep("x",256)
+    equal(app.BuildText("FIREBALL"), app.ChooseMusicText("FIREBALL"))
+    app.db.personalTexts = "invalid"
+    app.InitializeDatabase()
+    equal(type(app.db.personalTexts),"table")
+    local _, other, second = newAddon()
+    second.login()
+    equal(other.db.personalTexts.PRIVATE_NOTE,nil)
+end)
+
 for _, item in ipairs(tests) do
     local ok, err = pcall(item.callback)
     if not ok then
