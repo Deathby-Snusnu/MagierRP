@@ -8,3 +8,7 @@
 local _, addon = ...
 function addon.CooldownReady() return GetTime() >= (addon.nextTextTime or 0) end
 function addon.StartCooldown() addon.nextTextTime = GetTime() + addon.db.cooldown end
+
+function addon.GetRemainingCooldown()
+    return math.max(0, (addon.nextTextTime or 0) - GetTime())
+end

@@ -1,4 +1,9 @@
-## Aktueller Quellstand: 0.1.7 (unveröffentlicht)
+## Aktueller Quellstand: 0.1.8 (unveröffentlicht)
+
+- Version `0.1.8` entspricht der TOC.
+- Gemeinsame Konsolenhilfe, Status, Debug und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
+
+## Historischer Quellstand: 0.1.7 (unveröffentlicht)
 
 Version `0.1.7` entspricht der aktuellen TOC.
 
