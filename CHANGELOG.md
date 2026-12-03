@@ -1,4 +1,12 @@
-## Aktueller Quellstand: 0.1.6 (unveröffentlicht)
+## Aktueller Quellstand: 0.1.7 (unveröffentlicht)
+
+Version `0.1.7` entspricht der aktuellen TOC.
+
+- Persönliche SavedVariables-Textpools vor MusicRP und Standardtexten, flache und strukturierte Listen, eigene manuelle Schlüssel.
+- Sichere Zielersetzung, Emote- und Längenvalidierung; ungültige Zeilen fallen auf vorhandene Pools zurück.
+- Bestehende Daten bleiben erhalten; Regressionstests und Dokumentation ergänzt.
+
+## Historischer Quellstand: 0.1.6 (unveröffentlicht)
 
 Version `0.1.6` entspricht der aktuellen TOC.
 

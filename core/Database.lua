@@ -9,6 +9,7 @@ local _, addon = ...
 function addon.InitializeDatabase()
     if type(MagierRP_CharacterDB) ~= "table" then MagierRP_CharacterDB = {} end
     addon.db = MagierRP_CharacterDB
+    if type(addon.db.personalTexts) ~= "table" then addon.db.personalTexts = {} end
     for key, value in pairs(addon.defaults) do if addon.db[key] == nil then addon.db[key] = value end end
     if type(addon.db.textChance) ~= "number" or addon.db.textChance < 0 or addon.db.textChance > 100 then addon.db.textChance = 100 end
     if type(addon.db.cooldown) ~= "number" or addon.db.cooldown < 0 then addon.db.cooldown = 0 end

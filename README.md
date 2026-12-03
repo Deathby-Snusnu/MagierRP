@@ -1,6 +1,20 @@
 ## Aktueller Quellstand
 
-Die TOC deklariert Version `0.1.6` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
+Die TOC deklariert Version `0.1.7` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
+
+### Persönliche Texte (0.1.7)
+
+Charakterbezogene `MagierRP_CharacterDB.personalTexts`-Pools haben Vorrang vor MusicRP, Rassen- und Standardtexten. Beispiel (SavedVariables bei beendetem Spiel bearbeiten, vorher sichern):
+
+```lua
+personalTexts = {
+    FIREBALL = { ziel = {"Feuer fuer %s!"}, gruppe = {"Feuer bereit!"} },
+    ICE_BLOCK = {"*friert ein.*"},
+    PRIVATE_NOTE = {"Eine eigene Szene."},
+},
+```
+
+Flache Listen und strukturierte Pools sind möglich. `%s` wird nur für ein gültiges, zur Fähigkeit passendes Ziel ersetzt; `%%` ist ein Prozentzeichen. Ungültige Zeilen werden übersprungen; ohne brauchbare persönliche Zeile greifen die bestehenden Textpools. Eigene Schlüssel erscheinen in `/mrp list` und sind manuell aufrufbar. Die vorhandenen Klassen-, Chance-, Cooldown- und Ambient-Regeln bleiben erhalten. Die Pools sind pro Charakter, nicht pro Sprache. RPTextStudio-Oberfläche und Ingame-Abnahme werden separat geprüft.
 
 ### Ambient-Steuerung (0.1.6)
 
