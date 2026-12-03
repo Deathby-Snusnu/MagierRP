@@ -1,6 +1,21 @@
 ## Aktueller Quellstand
 
-Die TOC deklariert Version `0.1.5` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
+Die TOC deklariert Version `0.1.6` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
+
+### Ambient-Steuerung (0.1.6)
+
+| Befehl | Funktion |
+|---|---|
+| `/mrp ambient` oder `/mrp ambient test` | Manueller Test, auch bei deaktiviertem Ambient |
+| `/mrp ambient on\|off` | Automatische Vormerkungen aktivieren oder deaktivieren |
+| `/mrp ambient status` | Einstellungen und Vormerkung anzeigen |
+| `/mrp ambient chance 0-100` | Wahrscheinlichkeit einstellen |
+| `/mrp ambient interval MIN MAX` | Intervall 30 bis 7200 Sekunden |
+| `/mrp ambient combat on\|off` | Ambient im Kampf erlauben oder sperren |
+
+Einstellungsänderungen löschen vorgemerkte Texte und invalidieren alte Timer.
+`/mrp lang` ist ein Alias für `/mrp language`. Vorhandene Einstellungen und
+Standardwerte bleiben unverändert. Timer versenden keine Chatnachrichten.
 
 ## Historischer Quellstand 0.1.4: Mehrsprachige Zauber- und Ambient-Stimmen
 

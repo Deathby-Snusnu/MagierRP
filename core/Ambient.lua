@@ -28,11 +28,20 @@ function addon.QueueAmbient()
     pending = true
     return true
 end
+function addon.HasPendingAmbient()
+    return pending
+end
 function addon.ClearPendingAmbient()
     pending = false
 end
 function addon.FlushPendingAmbient()
-    if not pending or not addon.db or not addon.db.ambientEnabled then return false end
+    if not addon.ready or not addon.db or not addon.db.ambientEnabled then
+        pending = false
+        return false
+    end
+    if not pending then return false end
+    local _, class = UnitClass("player")
+    if class ~= "MAGE" or not addon.CooldownReady() or addon.db.textChance <= 0 then return false end
     if not addon.db.ambientInCombat and UnitAffectingCombat and UnitAffectingCombat("player") then return false end
     local line = addon.AmbientText()
     if not line or not addon.SendText(line) then return false end

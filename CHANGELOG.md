@@ -1,4 +1,13 @@
-## Aktueller Quellstand: 0.1.5 (unveröffentlicht)
+## Aktueller Quellstand: 0.1.6 (unveröffentlicht)
+
+Version `0.1.6` entspricht der aktuellen TOC.
+
+- Vollständige Ambient-Konsolensteuerung mit on/off, status, chance, interval, combat und test; bisheriger Kurzaufruf bleibt erhalten.
+- Status zeigt Vormerkung und tatsächliche Einstellungen. Reset verwirft alte Timer, deaktivierter Flush verwirft Vormerkung.
+- Sprachalias lang ergänzt. Lua-Regressionstests für gültige/ungültige Einstellungen und ausbleibenden Timer-Versand.
+- Keine Änderung an Textpools oder vorhandenen Charaktereinstellungen; Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand: 0.1.5 (unveröffentlicht)
 
 Version `0.1.5` entspricht der aktuellen TOC.
 

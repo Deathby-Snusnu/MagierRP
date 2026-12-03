@@ -71,7 +71,8 @@ local function newAddon(savedDatabase)
     for key, value in pairs(math) do
         environment.math[key] = value
     end
-    environment.math.random = function(limit)
+    environment.math.random = function(limit, maximum)
+        if maximum then return limit end
         if limit == 100 then return state.roll end
         if limit then return math.min(state.choice, limit) end
         return 0.5
@@ -413,6 +414,52 @@ test("preferred modern chat API, input validation and no fallback on invalid cha
     env.SendChatMessage = nil
     app.db.chatChannel = "SAY"
     equal(app.SendText("test"), false)
+end)
+
+test("ambient commands configure, cancel and restart without timer chat", function()
+    local env, app, state = newAddon()
+    state.login()
+    equal(app.db.ambientEnabled, false)
+    state.command("ambient chance 100")
+    state.command("ambient interval 30 7200")
+    equal(app.db.ambientMinInterval, 30)
+    equal(app.db.ambientMaxInterval, 7200)
+    state.command("ambient interval 29 30")
+    state.command("ambient interval 40 30")
+    state.command("ambient interval 30 7201")
+    state.command("ambient chance 101")
+    equal(app.db.ambientMinInterval, 30)
+    equal(app.db.ambientMaxInterval, 7200)
+    equal(app.db.ambientChance, 100)
+    state.command("ambient on")
+    equal(#state.timers, 1)
+    state.timers[1]()
+    equal(app.HasPendingAmbient(), true)
+    equal(#state.sent, 0)
+    state.command("ambient status")
+    contains(table.concat(state.messages, "\n"), "Vorgemerkt ja")
+    state.command("ambient off")
+    equal(app.HasPendingAmbient(), false)
+    state.timers[2]()
+    equal(#state.sent, 0)
+    equal(app.FlushPendingAmbient(), false)
+    state.command("ambient on")
+    equal(app.HasPendingAmbient(), false)
+    state.timers[3]()
+    equal(app.HasPendingAmbient(), true)
+    app.db.ambientEnabled = false
+    equal(app.FlushPendingAmbient(), false)
+    equal(app.HasPendingAmbient(), false)
+    equal(#state.sent, 0)
+    state.command("ambient combat ON")
+    equal(app.db.ambientInCombat, true)
+    state.command("ambient combat off")
+    equal(app.db.ambientInCombat, false)
+    state.command("ambient test")
+    equal(#state.sent, 1)
+    equal(app.db.ambientEnabled, false)
+    state.command("lang fr")
+    equal(app.db.outputLanguage, "frFR")
 end)
 
 for _, item in ipairs(tests) do

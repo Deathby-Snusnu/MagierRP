@@ -22,7 +22,8 @@ local function ShowHelp()
     Notify("/mrp status - Einstellungen anzeigen")
     Notify("/mrp list [all|racial] - Zauberschluessel anzeigen")
     Notify("/mrp <SCHLUESSEL> - RP-Text ausgeben, z.B. FIREBALL")
-    Notify("/mrp ambient - einmaligen Ambient-Text versuchen")
+    Notify("/mrp ambient [test|on|off|status]")
+    Notify("/mrp ambient chance 0-100 | combat on/off | interval MIN MAX")
     Notify("/mrp chance 0-100 | /mrp cooldown 0-3600")
     Notify("/mrp racial 0-100 - Chance auf volkstypische Texte")
     Notify("/mrp language deDE|enUS|frFR")
@@ -133,13 +134,57 @@ local function ShowList(argument)
     end
 end
 
+local function ShowAmbientStatus()
+    local db = addon.db
+    Notify("Ambient: " .. (db.ambientEnabled and "an" or "aus") ..
+        " | Chance " .. tostring(db.ambientChance) .. "%" ..
+        " | Intervall " .. tostring(db.ambientMinInterval) .. "-" .. tostring(db.ambientMaxInterval) .. "s" ..
+        " | Kampf " .. (db.ambientInCombat and "an" or "aus") ..
+        " | Vorgemerkt " .. (addon.HasPendingAmbient() and "ja" or "nein"))
+end
+
+local function AmbientCommand(argument)
+    local command, value = argument:match("^(%S+)%s*(.-)$")
+    command = command and command:lower() or "test"
+    value = value or ""
+    if command == "test" and value == "" then
+        addon.TryAmbient(nil, true) -- Chance, Cooldown und Klassenfilter bleiben still.
+        return
+    elseif (command == "on" or command == "off") and value == "" then
+        addon.db.ambientEnabled = command == "on"
+    elseif command == "status" and value == "" then
+        ShowAmbientStatus()
+        return
+    elseif command == "chance" then
+        local n = ValidInteger(value, 100)
+        if n == nil then Notify("Benutzung: /mrp ambient chance 0-100"); return end
+        addon.db.ambientChance = n
+    elseif command == "combat" and (value:lower() == "on" or value:lower() == "off") then
+        addon.db.ambientInCombat = value:lower() == "on"
+    elseif command == "interval" then
+        local a, b = value:match("^(%d+)%s+(%d+)$")
+        local lo = a and ValidInteger(a, 7200)
+        local hi = b and ValidInteger(b, 7200)
+        if not lo or not hi or lo < 30 or hi < lo then
+            Notify("Benutzung: /mrp ambient interval MIN MAX (30-7200s)")
+            return
+        end
+        addon.db.ambientMinInterval, addon.db.ambientMaxInterval = lo, hi
+    else
+        Notify("Benutzung: /mrp ambient [test|on|off|status|chance 0-100|combat on/off|interval MIN MAX]")
+        return
+    end
+    addon.ResetAmbientTimer()
+    ShowAmbientStatus()
+end
+
 local function ShowStatus()
     local db = addon.db
     Notify("Status: " .. (addon.ready and "bereit" or "nicht initialisiert"))
     Notify("Textchance: " .. tostring(db.textChance) .. "% | Cooldown: " .. tostring(db.cooldown) .. "s")
     Notify("Sprache: " .. tostring(db.outputLanguage) .. " | Kanal: " .. tostring(db.chatChannel or "SAY"))
     Notify("Volkstypische Texte: " .. tostring(db.racialTextChance) .. "%")
-    Notify("Ambient: manuell mit /mrp ambient")
+    ShowAmbientStatus()
     Notify("MusicRP: " .. (db.musicEnabled and "an" or "aus") .. " | " .. tostring(db.musicChance) .. "%")
 end
 
@@ -188,15 +233,11 @@ SlashCmdList["MAGIERRP"] = function(message)
     elseif action == "chance" then SetNumber(argument,"textChance",100,"Textchance","chance <0-100>")
     elseif action == "cooldown" then SetNumber(argument,"cooldown",3600,"Cooldown","cooldown <0-3600>")
     elseif action == "racial" then SetNumber(argument,"racialTextChance",100,"Volkstypische Texte","racial <0-100>")
-    elseif action == "language" then SetLanguage(argument)
+    elseif action == "language" or action == "lang" then SetLanguage(argument)
     elseif action == "channel" then SetChannel(argument)
     elseif action == "music" then MusicCommand(argument)
     elseif action == "ambient" then
-        if argument ~= "" and argument:lower() ~= "test" then
-            Notify("Benutzung: /mrp ambient [test]")
-        else
-            addon.TryAmbient(nil, true) -- Chance, Cooldown und Klassenfilter sind keine Fehler.
-        end
+        AmbientCommand(argument)
     else
         local key = input:upper()
         local known = false

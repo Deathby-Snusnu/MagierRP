@@ -3,7 +3,7 @@
 
 ## Interface: 16001
 ## Title: Magier RP
-## Version: 0.1.5
+## Version: 0.1.6
 ## SavedVariablesPerCharacter: MagierRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
