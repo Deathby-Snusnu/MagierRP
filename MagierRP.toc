@@ -3,7 +3,7 @@
 
 ## Interface: 16001
 ## Title: Magier RP
-## Version: 0.1.7
+## Version: 0.1.8
 ## SavedVariablesPerCharacter: MagierRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
@@ -30,5 +30,6 @@ core\Text.lua
 core\Chat.lua
 core\Cooldown.lua
 core\Ambient.lua
+core\CommandDiagnostics.lua
 core\Commands.lua
 MagierRP.lua

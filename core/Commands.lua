@@ -16,7 +16,7 @@ end
 addon.Notify = Notify
 
 local function ShowHelp()
-    Notify("/mrp music on|off|status|chance 0-100")
+    addon.CommandHelp("/mrp")
     Notify("Befehle (auch /magierrp):")
     Notify("/mrp | /mrp help - diese Hilfe")
     Notify("/mrp status - Einstellungen anzeigen")
@@ -229,10 +229,11 @@ SlashCmdList["MAGIERRP"] = function(message)
         Notify("Noch nicht initialisiert. Bitte nach dem Login erneut versuchen.")
         return
     end
+    if addon.HandleCommandQuery(action, argument, "/mrp") then return end
     if action == "help" or action == "?" then ShowHelp()
-    elseif action == "status" then ShowStatus()
+    elseif action == "status" then addon.CommandStatus()
     elseif action == "list" then ShowList(argument)
-    elseif action == "debug" then ShowDebug()
+    elseif action == "debug" then addon.CommandDebug("MAGE", "0.1.8")
     elseif action == "chance" then SetNumber(argument,"textChance",100,"Textchance","chance <0-100>")
     elseif action == "cooldown" then SetNumber(argument,"cooldown",3600,"Cooldown","cooldown <0-3600>")
     elseif action == "racial" then SetNumber(argument,"racialTextChance",100,"Volkstypische Texte","racial <0-100>")
