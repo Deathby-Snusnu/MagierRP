@@ -500,6 +500,40 @@ test("personal pools preserve settings and override music safely", function()
     equal(other.db.personalTexts.PRIVATE_NOTE,nil)
 end)
 
+test("AUTO uses central language for solo SAY but never for group chat", function()
+    local env, app, state = newAddon()
+    state.login()
+    local calls = {}
+    local language = 13
+    env.RPChatMod = {GetChatLanguageID=function(channel)
+        calls[#calls+1] = channel
+        return language
+    end}
+    local sent = {}
+    env.C_ChatInfo = {SendChatMessage=function(line, channel, id)
+        sent[#sent+1] = {line, channel, id}
+    end}
+    local group = false
+    env.IsInGroup = function() return group end
+    app.db.chatChannel = "AUTO"
+    equal(app.SendText("Solo"), true)
+    equal(sent[1][2], "SAY")
+    equal(sent[1][3], 13)
+    equal(calls[1], "SAY")
+    language = nil
+    equal(app.SendText("Standard"), true)
+    equal(sent[2][3], nil)
+    group = true
+    equal(app.SendText("Gruppe"), true)
+    equal(sent[3][2], "PARTY")
+    equal(sent[3][3], nil)
+    equal(#calls, 2)
+    equal(app.SendText("*winkt.*"), true)
+    equal(sent[4][2], "EMOTE")
+    equal(sent[4][3], nil)
+    equal(#calls, 2)
+end)
+
 for _, item in ipairs(tests) do
     local ok, err = pcall(item.callback)
     if not ok then

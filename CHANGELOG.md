@@ -1,4 +1,11 @@
-## Aktueller Quellstand: 0.1.8 (unveröffentlicht)
+## Aktueller Quellstand: 0.1.9 (unveröffentlicht)
+
+Version `0.1.9` entspricht der TOC.
+
+- AUTO-SAY berücksichtigt RPChatMod wie explizites SAY/YELL, Gruppenkanäle und Emotes bleiben ohne Sprach-ID.
+- Regressionstests für Solo, Gruppe, Emotes und die nil-Sprachwahl.
+
+## Historischer Quellstand: 0.1.8 (unveröffentlicht)
 
 - Version `0.1.8` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.

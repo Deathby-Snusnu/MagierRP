@@ -1,8 +1,10 @@
 ## Aktueller Quellstand
 
+`AUTO` verwendet bei solitärem SAY dieselbe zentrale RPChatMod-Sprachauswahl wie festes SAY. Gruppenkanäle und Emotes erhalten keine Sprach-ID. Ohne RPChatMod bleibt der Clientstandard erhalten.
+
 Gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 
-Die TOC deklariert Version `0.1.8` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
+Die TOC deklariert Version `0.1.9` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
 
 ### Persönliche Texte (0.1.7)
 
