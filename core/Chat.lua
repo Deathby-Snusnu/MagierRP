@@ -37,7 +37,7 @@ function addon.SendText(line)
     local channel = emote and "EMOTE" or resolveChannel(requested)
     if not channel then return false end
     local languageID
-    if requested ~= "AUTO" and (channel == "SAY" or channel == "YELL") then
+    if channel == "SAY" or channel == "YELL" then
         local rpChat = _G.RPChatMod
         if type(rpChat) == "table" and type(rpChat.GetChatLanguageID) == "function" then
             languageID = rpChat.GetChatLanguageID(channel)
