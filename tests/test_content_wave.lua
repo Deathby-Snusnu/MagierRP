@@ -36,7 +36,7 @@ for _,lang in ipairs({"deDE","enUS","frFR"}) do
         for _,prefix in ipairs({"TELEPORT_","PORTAL_"}) do
             local entry=d.texts[prefix..city]
             assert(#entry.ziel==0,prefix..city)
-            assert(#entry.gruppe>=4,prefix..city)
+            assert(#entry.gruppe>=(lang=="deDE" and 7 or 6),prefix..city)
             check(entry.gruppe[#entry.gruppe])
             check(entry.gruppe[#entry.gruppe-1])
         end
