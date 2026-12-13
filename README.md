@@ -1,10 +1,14 @@
+## Aktueller Quellstand: MagierRP 0.2.0
+
+Erste redaktionelle Inhaltswelle: FIRE_BLAST, ICE_BLOCK, ARCANE_BLAST, POLYMORPH, BLINK und PORTAL wurden für alle zehn bestehenden Volksprofile in DE/EN/FR individuell neu verfasst. Die 670 Rassen-Fähigkeit-Pools je Sprache bleiben erhalten; keine neuen Zauberschlüssel, Cast-Zuordnungen, Zielregeln oder Chatpfade. 60 historische, im Hauptbranch fehlende Referenzzeilen je Sprache aus racial_spell_revisions.tsv wurden in FIREBALL, FROSTBOLT und ARCANE_MISSILES des jeweiligen Volks wiederhergestellt. Weitere Vorlagen außerhalb der sechs Schlüssel sowie Ingame-Abnahme bleiben offen.
+
 ## Aktueller Quellstand
 
 `AUTO` verwendet bei solitärem SAY dieselbe zentrale RPChatMod-Sprachauswahl wie festes SAY. Gruppenkanäle und Emotes erhalten keine Sprach-ID. Ohne RPChatMod bleibt der Clientstandard erhalten.
 
 Gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 
-Die TOC deklariert Version `0.1.9` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
+Die TOC deklariert Version `0.2.0` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
 
 ### Persönliche Texte (0.1.7)
 

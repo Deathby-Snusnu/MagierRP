@@ -31,3 +31,15 @@ Many spell-opening phrases recur across all ten race profiles. In deDE, the form
 ## Known limits
 
 This is a static contract test. It does not execute the WoW Lua runtime, verify meaningfulness of every sentence, or detect semantic near-duplicates. Separate runtime checks remain necessary.
+
+## 0.2.0: erste redaktionelle Welle
+
+Sechs Schlüssel in allen zehn Profilen wurden individuell neu geschrieben. Die statisch geparsten Einträge bleiben 670 je Sprache. Auf main fehlende Referenzzeilen aus racial_spell_revisions.tsv wurden in den zugehörigen Rassenpools für FIREBALL, FROSTBOLT und ARCANE_MISSILES wiederhergestellt. Die historischen Obergrenzen wurden auf den gemessenen neuen Stand gesenkt.
+
+| Sprache | Exakte zusätzliche Vorkommen vorher | Nachher |
+| --- | ---: | ---: |
+| deDE | 545 | 498 |
+| enUS | 583 | 535 |
+| frFR | 583 | 535 |
+
+Die Metrik erfasst nur exakt gleiche Zeilen in den einzeiligen Racial.lua-Pools. Andere Vorlagen und semantische Wiederholungen bleiben zur redaktionellen Bearbeitung offen.
