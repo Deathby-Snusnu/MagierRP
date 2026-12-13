@@ -11,4 +11,4 @@ jobs:
         with:
           python-version: '3.11'
       - name: Validate all locales, action keys and version
-        run: python -m unittest discover -s tests -p 'test_rp_content_expansion.py' -v
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
