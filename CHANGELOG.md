@@ -1,6 +1,13 @@
-## Aktueller Quellstand: 0.1.9 (unveröffentlicht)
+## Aktueller Quellstand: 0.2.0 (unveröffentlicht)
 
-Version `0.1.9` entspricht der TOC.
+- Sechs zentrale Fähigkeiten in allen zehn bestehenden Rassenprofilen und drei Sprachen neu verfasst: 180 individuelle Rassenpools statt austauschbarer Vorlagen; 180 historische Referenzzeilen in passenden Kernfähigkeiten wiederhergestellt.
+- Je zwei zusätzliche Originalvarianten für 14 Portal-/Teleport-Schlüssel, Kuh-Verwandlung, sechs manuelle Forschungsaktionen und alle elf Ambient-Pools je Sprache.
+- Je 22 bislang fehlende Ambient-Varianten in EN/FR ergänzt; Mindestumfang sieben Zeilen pro Pool über alle Sprachen abgesichert.
+- Alle 670 Rassen-Fähigkeit-Kombinationen je Sprache sowie die 73 allgemeinen RP-Schlüssel bleiben erhalten. Gemessene Obergrenzen für exakte Rassentextduplikate gesenkt. Keine Änderungen an persönlichen Texten, Chat, Events oder Zielauflösung.
+
+## Historischer Quellstand: 0.1.9 (unveröffentlicht)
+
+Historische TOC-Version `0.1.9`.
 
 - AUTO-SAY berücksichtigt RPChatMod wie explizites SAY/YELL, Gruppenkanäle und Emotes bleiben ohne Sprach-ID.
 - Regressionstests für Solo, Gruppe, Emotes und die nil-Sprachwahl.
