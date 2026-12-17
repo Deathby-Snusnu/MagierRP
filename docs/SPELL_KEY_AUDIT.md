@@ -16,7 +16,7 @@ Die vorherige Registry basierte auf einer Beta-Referenz vom 03.10.2026. Abgleich
 | DETECT_MAGIC | In Forever entfernt | Keine ID, historischer RP-Pool |
 | FROST_BLAST | Im Beta-Update vom 02.11.2026 entfernt | Keine ID, historischer RP-Pool (keine NPC-/Item-IDs) |
 | FELFIRE | Spell-Datensatz 24530, kein gesicherter Spieler-Lernweg | Keine ID bis Live-Nachweis |
-| CREATE_MANA_GEM, PORTAL, TELEPORT | Allgemeine Sammeltexte, keine eindeutige ID | Konkrete Edelstein-/Orts-Schlüssel für /cast benutzen |
+| CREATE_MANA_GEM, PORTAL, TELEPORT | Allgemeine Sammeltexte, keine eindeutige ID | Konkrete Edelstein-/Orts-Schlüssel für /mrp benutzen; für /cast den erlernten, lokalisierten Zaubernamen verwenden |
 | STUDY, ARCANE_RESEARCH, LEYLINE_SENSE, WAND_MAINTENANCE, PORTAL_ETIQUETTE, REAGENT_PREPARATION, SPELLBOOK_STUDY | Manuelle Erzählaktionen | Keine ID |
 
 Alle vorher 56 MAGE-Registry-Familien hatten bereits einen DE/EN/FR-Textpool. Neue Varianten sind unabhängig benannt, damit Pig/Turtle niemals Schaf-Texte ausgeben. Alte manuelle POLYMORPH-Makros bleiben lauffähig; versionsübergreifend für ID-genaue Vorschau die drei zugehörigen Repos aktualisieren. Persönliche Texte werden nicht verändert.
