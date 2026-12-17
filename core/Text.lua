@@ -28,7 +28,7 @@ local hostileTarget = {
     FIREBALL=true, FROSTBOLT=true, ARCANE_MISSILES=true, FIRE_BLAST=true,
     PYROBLAST=true, SCORCH=true, COUNTERSPELL=true, POLYMORPH=true,
     ARCANE_BLAST=true, ARCANE_WRATH=true, FROSTFIRE_BOLT=true,
-    FELFIRE=true, ICE_LANCE=true, FROST_BLAST=true, POLYMORPH_COW=true,
+    FELFIRE=true, ICE_LANCE=true, FROST_BLAST=true, POLYMORPH_COW=true, POLYMORPH_PIG=true, POLYMORPH_TURTLE=true,
     DETECT_MAGIC=true,
 }
 local function SelectedTarget(key)

@@ -15,8 +15,8 @@ LOCALES = ("deDE", "enUS", "frFR")
 RACE = re.compile(r"^    ([A-Z][A-Z0-9_]+) = \{$", re.M)
 ENTRY = re.compile(r"^        ([A-Z][A-Z0-9_]+) = \{ (.*?) \},?$", re.M)
 QUOTED = re.compile(r'"(?:\\.|[^"\\])*"')
-EXPECTED_ENTRIES = 670
-SPELLS_PER_RACE = 67
+EXPECTED_ENTRIES = 690
+SPELLS_PER_RACE = 69
 DUPLICATE_CEILINGS = {"deDE":498,"enUS":535,"frFR":535}  # Measured 0.2.0 source baseline
 
 

@@ -38,8 +38,8 @@ def revision_rows(name, fields):
 class SpellRevisionTests(unittest.TestCase):
     def test_every_spell_key_translated_and_runtime_loaded(self):
         revised = {row[0]: row for row in revision_rows("spell_revisions.tsv", 10)}
-        self.assertEqual(len(revised), 67)
-        group_counts = {"deDE": 399, "enUS": 334, "frFR": 334}
+        self.assertEqual(len(revised), 69)
+        group_counts = {"deDE": 407, "enUS": 342, "frFR": 342}
         for lang, offset in (("deDE", 1), ("enUS", 4), ("frFR", 7)):
             with self.subTest(locale=lang):
                 runtime = (ROOT / "locales" / lang / "Texts.lua").read_text(encoding="utf-8")
@@ -48,7 +48,7 @@ class SpellRevisionTests(unittest.TestCase):
                 self.assertFalse(any(phrase in runtime for phrase in STALE))
                 target_count = sum(len(TEXT.findall(target)) for target, _ in actual.values())
                 group_count = sum(len(TEXT.findall(group)) for _, group in actual.values())
-                self.assertEqual(target_count, 95)
+                self.assertEqual(target_count, 101)
                 self.assertEqual(group_count, group_counts[lang])
                 for key, row in revised.items():
                     target, group = actual[key]
@@ -70,8 +70,8 @@ class SpellRevisionTests(unittest.TestCase):
             with self.subTest(locale=lang):
                 runtime = (ROOT / "locales" / lang / "Racial.lua").read_text(encoding="utf-8")
                 rows = RACIAL.findall(runtime)
-                self.assertEqual(len(rows), 670)
-                self.assertEqual(len(set(key for key, _ in rows)), 67)
+                self.assertEqual(len(rows), 690)
+                self.assertEqual(len(set(key for key, _ in rows)), 69)
                 for voice in voices.values():
                     self.assertIn(voice[offset], runtime)
                     self.assertIn(voice[offset + 1], runtime)
@@ -86,7 +86,7 @@ class SpellRevisionTests(unittest.TestCase):
                 self.assertIn(english if lang == "enUS" else french, entries[key])
 
     def test_only_spell_text_files_were_targeted(self):
-        self.assertEqual(len(revision_rows("spell_revisions.tsv", 10)), 67)
+        self.assertEqual(len(revision_rows("spell_revisions.tsv", 10)), 69)
         self.assertEqual(len(revision_rows("racial_spell_revisions.tsv", 8)), 30)
 
 if __name__ == "__main__":

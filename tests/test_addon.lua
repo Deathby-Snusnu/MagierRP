@@ -534,6 +534,42 @@ test("AUTO uses central language for solo SAY but never for group chat", functio
     equal(#calls, 2)
 end)
 
+test("specific polymorph variants have safe target and racial pools in every locale", function()
+    local _, app, state = newAddon({textChance=100, cooldown=0, racialTextChance=0, musicEnabled=false})
+    state.login()
+    for _, lang in ipairs({"deDE","enUS","frFR"}) do
+        app.db.outputLanguage = lang
+        local data = app.localeData[lang]
+        for _, key in ipairs({"POLYMORPH_PIG","POLYMORPH_TURTLE","POLYMORPH_COW"}) do
+            state.target = "Anduin"
+            state.canAttack = true
+            state.canAssist = false
+            state.choice = 1
+            if key ~= "POLYMORPH_COW" or lang ~= "deDE" then
+                contains(app.BuildText(key), "Anduin")
+            end
+            state.canAttack = false
+            local line = app.BuildText(key)
+            assert(line and not line:find("Anduin",1,true) and not line:find("%s",1,true))
+            state.target = state.secretTarget
+            state.canAttack = true
+            line = app.BuildText(key)
+            assert(line and not line:find(state.secretTarget,1,true))
+            state.target = nil
+            app.db.racialTextChance=100
+            for race, pools in pairs(data.racial) do
+                state.race = race
+                if key ~= "POLYMORPH_COW" then equal(#pools[key],3) end
+                for index=1,#pools[key] do
+                    state.choice=index
+                    equal(app.BuildText(key),pools[key][index])
+                end
+            end
+            app.db.racialTextChance=0
+        end
+    end
+end)
+
 for _, item in ipairs(tests) do
     local ok, err = pcall(item.callback)
     if not ok then
