@@ -56,3 +56,7 @@ redaktionell erweitert. **Die hier abgelegten historischen Python-Vorlagen
 sind nicht vollständig synchronisiert.** Ein erneutes Generieren aus diesen
 Vorlagen würde die neuen Inhalte möglicherweise überschreiben. Für die
 Laufzeit und Bearbeitung mit RPTextStudio sind die Lua-Sprachdateien maßgeblich.
+
+## MagierRP 0.2.1
+
+Die Laufzeitdateien enthalten jetzt 69 Basis-Schlüssel und 690 Rassen-/Schlüssel-Pools je Sprache. Zwei neue Verwandlungszeilen sind in `spell_revisions.tsv` dokumentiert. Die übrigen neuen tierformspezifischen Stimmen stehen direkt in den Lua-Dateien. Historische Generatoren nicht erneut ausführen.

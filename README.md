@@ -1,4 +1,12 @@
-## Aktueller Quellstand: MagierRP 0.2.0
+## Aktueller Quellstand: MagierRP 0.2.1
+
+- Neue manuelle RP-Schlüssel `POLYMORPH_PIG` und `POLYMORPH_TURTLE` mit jeweils zielbezogenem und zielfreiem Pool sowie drei eigenen Stimmen für jedes der zehn Volksprofile (DE/EN/FR).
+- `POLYMORPH_COW` gibt keine Schaf- oder Wolltexte mehr aus. `POLYMORPH` bleibt für die Schaf-Variante und vorhandene Makros erhalten.
+- 75 allgemeine RP-Schlüssel (69 Zauberkatalog inkl. historischer/neutraler RP-Pools, sechs zusätzliche Erzählaktionen), 690 Rassen-/Schlüsselpools je Sprache. Keine neuen automatischen Chat-Ausgaben.
+- `FROST_BLAST`, `DETECT_MAGIC`, `FELFIRE`, `PORTAL_DALARAN` und allgemeine Reise-/Mana-Schlüssel bleiben als bisherige manuelle RP-Pools erhalten; siehe [Zauberaudit](docs/SPELL_KEY_AUDIT.md). Die aktuell gelernte Fähigkeit und ihren Client-Namen vor dem /cast prüfen.
+- TOC 16001, Version 0.2.1; kompatible SavedVariables. Für variantengenaue numerische Auflösung ist der zugehörige RPChatMod-Registry-Stand erforderlich.
+
+## Historischer Quellstand: MagierRP 0.2.0
 
 Erste redaktionelle Inhaltswelle: FIRE_BLAST, ICE_BLOCK, ARCANE_BLAST, POLYMORPH, BLINK und PORTAL wurden für alle zehn bestehenden Volksprofile in DE/EN/FR individuell neu verfasst. Die 670 Rassen-Fähigkeit-Pools je Sprache bleiben erhalten; keine neuen Zauberschlüssel, Cast-Zuordnungen, Zielregeln oder Chatpfade. 60 historische, im Hauptbranch fehlende Referenzzeilen je Sprache aus racial_spell_revisions.tsv wurden in FIREBALL, FROSTBOLT und ARCANE_MISSILES des jeweiligen Volks wiederhergestellt. Außerdem 14 ortsspezifische Portal-/Teleport-Schlüssel, POLYMORPH_COW und sechs manuelle Studienaktionen mit jeweils zwei neuen Varianten pro Sprache; alle elf Ambient-Pools vertieft und je zwei fehlende EN/FR-Varianten pro Pool ergänzt (44 zusätzliche Übersetzungen). Weitere Vorlagen außerhalb der sechs Rassenschlüssel sowie Ingame-Abnahme bleiben offen.
 
@@ -8,7 +16,7 @@ Erste redaktionelle Inhaltswelle: FIRE_BLAST, ICE_BLOCK, ARCANE_BLAST, POLYMORPH
 
 Gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 
-Die TOC deklariert Version `0.2.0` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
+Damals deklarierte die TOC Version `0.2.0` und Interface `16001`. Ambient-Timer merken Texte nur vor; Chat-Ausgaben erfolgen nach einer bewussten RP-Aktion. Die moderne Chat-API wird bevorzugt. Ingame-Abnahme und Release bleiben separat.
 
 ### Persönliche Texte (0.1.7)
 

@@ -1,4 +1,11 @@
-## Aktueller Quellstand: 0.2.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.2.1 (unveröffentlicht)
+
+- Zwei tierformspezifische Verwandlungen in DE/EN/FR mit 42 allgemeinen und 180 rassespezifischen Originalzeilen.
+- Falsche Schaf-/Wollvarianten aus dem Kuh-Pool entfernt; vorhandene Schlüssel und persönliche Texte bleiben erhalten.
+- Zielprüfung für Schwein/Schildkröte analog Schaf/Kuh; keine Änderungen an Chat-Automatik, Ambient oder SavedVariables.
+- Quellen- und Regressionsaudit zu aktiven, historischen, allgemeinen und nicht bestätigten Magier-Schlüsseln.
+
+## Historischer Quellstand: 0.2.0 (unveröffentlicht)
 
 - Sechs zentrale Fähigkeiten in allen zehn bestehenden Rassenprofilen und drei Sprachen neu verfasst: 180 individuelle Rassenpools statt austauschbarer Vorlagen; 180 historische Referenzzeilen in passenden Kernfähigkeiten wiederhergestellt.
 - Je zwei zusätzliche Originalvarianten für 14 Portal-/Teleport-Schlüssel, Kuh-Verwandlung, sechs manuelle Forschungsaktionen und alle elf Ambient-Pools je Sprache.

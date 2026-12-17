@@ -24,7 +24,7 @@ class SpellTextCatalogTests(unittest.TestCase):
                 racial = (base / "Racial.lua").read_text(encoding="utf-8")
                 entries = list(ENTRY.finditer(text))
                 keys = {m.group(1) for m in entries}
-                self.assertEqual(len(entries), 67)
+                self.assertEqual(len(entries), 69)
                 if reference is None:
                     reference = keys
                 self.assertEqual(keys, reference)

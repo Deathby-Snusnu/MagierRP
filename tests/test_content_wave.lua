@@ -17,10 +17,10 @@ local function check(line)
 end
 for _,lang in ipairs({"deDE","enUS","frFR"}) do
     local d=addon.localeData[lang]
-    assert(count(d.texts)==73 and count(d.racial)==10 and count(d.ambient)==11)
+    assert(count(d.texts)==75 and count(d.racial)==10 and count(d.ambient)==11)
     local seen={}
     for race,p in pairs(d.racial) do
-        assert(count(p)==67,race)
+        assert(count(p)==69,race)
         for _,key in ipairs(keys) do
             local pool=p[key]
             assert(#pool==3,race.."/"..key)
