@@ -10,8 +10,8 @@ local _, addon = ...
 SLASH_MAGIERRP1 = "/mrp"
 SLASH_MAGIERRP2 = "/magierrp"
 
-local function Notify(message)
-    print("|cff69ccffMagierRP:|r " .. tostring(message))
+local function Notify(message, level)
+    addon.Console.Notify(message, level)
 end
 addon.Notify = Notify
 
@@ -234,7 +234,7 @@ SlashCmdList["MAGIERRP"] = function(message)
     if action == "help" or action == "?" then ShowHelp()
     elseif action == "status" then addon.CommandStatus()
     elseif action == "list" then ShowList(argument)
-    elseif action == "debug" then addon.CommandDebug("MAGE", "0.2.1")
+    elseif action == "debug" then addon.CommandDebug("MAGE")
     elseif action == "chance" then SetNumber(argument,"textChance",100,"Textchance","chance <0-100>")
     elseif action == "cooldown" then SetNumber(argument,"cooldown",3600,"Cooldown","cooldown <0-3600>")
     elseif action == "racial" then SetNumber(argument,"racialTextChance",100,"Volkstypische Texte","racial <0-100>")

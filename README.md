@@ -1,4 +1,8 @@
-## Aktueller Quellstand: MagierRP 0.2.1
+## Aktueller Quellstand: 0.2.2 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
+## Historischer Quellstand: MagierRP 0.2.1
 
 - Neue manuelle RP-Schlüssel `POLYMORPH_PIG` und `POLYMORPH_TURTLE` mit jeweils zielbezogenem und zielfreiem Pool sowie drei eigenen Stimmen für jedes der zehn Volksprofile (DE/EN/FR).
 - `POLYMORPH_COW` gibt keine Schaf- oder Wolltexte mehr aus. `POLYMORPH` bleibt für die Schaf-Variante und vorhandene Makros erhalten.

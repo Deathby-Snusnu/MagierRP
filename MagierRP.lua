@@ -39,13 +39,6 @@ frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function()
     addon.InitializeDatabase()
     addon.ready = true
-    local _, class = UnitClass("player")
-    local version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata("MagierRP", "Version"))
-        or (GetAddOnMetadata and GetAddOnMetadata("MagierRP", "Version"))
-        or "0.2.1"
-    print("|cff69ccffMagierRP " .. version .. " geladen.|r /mrp help fuer Befehle.")
-    if class ~= "MAGE" then
-        print("|cff69ccffMagierRP:|r Kein Magier. Einstellungen verfuegbar, RP-Ausgabe deaktiviert.")
-    end
+    addon.Console.Login()
     if addon.ResetAmbientTimer then addon.ResetAmbientTimer() end
 end)
