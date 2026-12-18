@@ -50,7 +50,7 @@ local function SetNumber(argument, setting, maximum, title, usage)
     end
     local number = ValidInteger(argument, maximum)
     if number == nil then
-        Notify("Benutzung: /mrp " .. usage)
+        Notify("Benutzung: /mrp " .. usage, "warning")
         return
     end
     addon.db[setting] = number
@@ -61,7 +61,7 @@ local function SetLanguage(argument)
     if argument == "" then Notify("Ausgabesprache: " .. tostring(addon.db.outputLanguage)); return end
     local language = languages[argument:lower()]
     if not language or not addon.availableLocales or not addon.availableLocales[language] then
-        Notify("Benutzung: /mrp language deDE|enUS|frFR")
+        Notify("Benutzung: /mrp language deDE|enUS|frFR", "warning")
         return
     end
     addon.db.outputLanguage = language
@@ -72,7 +72,7 @@ local function SetChannel(argument)
     if argument == "" then Notify("Sprachkanal: " .. tostring(addon.db.chatChannel or "SAY")); return end
     local channel = argument:upper()
     if not channels[channel] then
-        Notify("Benutzung: /mrp channel SAY|YELL|PARTY|RAID|INSTANCE_CHAT|AUTO")
+        Notify("Benutzung: /mrp channel SAY|YELL|PARTY|RAID|INSTANCE_CHAT|AUTO", "warning")
         return
     end
     addon.db.chatChannel = channel
@@ -124,7 +124,7 @@ end
 local function ShowList(argument)
     local mode = argument:lower()
     if mode ~= "" and mode ~= "all" and mode ~= "racial" then
-        Notify("Benutzung: /mrp list [all|racial]")
+        Notify("Benutzung: /mrp list [all|racial]", "warning")
         return
     end
     local keys = GetKeys(mode)
@@ -161,7 +161,7 @@ local function AmbientCommand(argument)
         return
     elseif command == "chance" then
         local n = ValidInteger(value, 100)
-        if n == nil then Notify("Benutzung: /mrp ambient chance 0-100"); return end
+        if n == nil then Notify("Benutzung: /mrp ambient chance 0-100", "warning"); return end
         addon.db.ambientChance = n
     elseif command == "combat" and (value:lower() == "on" or value:lower() == "off") then
         addon.db.ambientInCombat = value:lower() == "on"
@@ -170,12 +170,12 @@ local function AmbientCommand(argument)
         local lo = a and ValidInteger(a, 7200)
         local hi = b and ValidInteger(b, 7200)
         if not lo or not hi or lo < 30 or hi < lo then
-            Notify("Benutzung: /mrp ambient interval MIN MAX (30-7200s)")
+            Notify("Benutzung: /mrp ambient interval MIN MAX (30-7200s)", "warning")
             return
         end
         addon.db.ambientMinInterval, addon.db.ambientMaxInterval = lo, hi
     else
-        Notify("Benutzung: /mrp ambient [test|on|off|status|chance 0-100|combat on/off|interval MIN MAX]")
+        Notify("Benutzung: /mrp ambient [test|on|off|status|chance 0-100|combat on/off|interval MIN MAX]", "warning")
         return
     end
     addon.ResetAmbientTimer()
@@ -210,12 +210,12 @@ local function MusicCommand(argument)
     elseif command == "chance" then
         local n = tonumber(value)
         if not n or n ~= math.floor(n) or n < 0 or n > 100 then
-            Notify("Benutzung: /mrp music chance 0-100")
+            Notify("Benutzung: /mrp music chance 0-100", "warning")
             return
         end
         addon.db.musicChance = n
     elseif command ~= "" and command ~= "status" then
-        Notify("Benutzung: /mrp music on|off|status|chance 0-100")
+        Notify("Benutzung: /mrp music on|off|status|chance 0-100", "warning")
         return
     end
     Notify("MusicRP: " .. (addon.db.musicEnabled and "an" or "aus") .. " | Chance " .. tostring(addon.db.musicChance) .. "%")
@@ -250,7 +250,7 @@ SlashCmdList["MAGIERRP"] = function(message)
             if catalogKey == key then known = true; break end
         end
         if not known then
-            Notify("Unbekannter Befehl/Zauberschluessel: " .. key .. ". /mrp help")
+            Notify("Unbekannter Befehl/Zauberschluessel: " .. key .. ". /mrp help", "error")
         else
             addon.TryText(key) -- Absichtlich unterdrueckte Ausgabe bleibt still.
         end

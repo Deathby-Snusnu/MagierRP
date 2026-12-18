@@ -149,6 +149,31 @@ local function test(name, callback)
     tests[#tests + 1] = { name = name, callback = callback }
 end
 
+test("command validation messages use warning and error colors", function()
+    local _, app, state = newAddon()
+    state.login()
+    for _, command in ipairs({
+        "chance 101", "cooldown 3601", "racial 101", "language invalid",
+        "channel invalid", "list invalid", "ambient chance 101",
+        "ambient interval 29 30", "ambient invalid", "music chance 101", "music invalid",
+    }) do
+        local count = #state.messages
+        state.command(command)
+        equal(#state.messages, count + 1, command)
+        local message = state.messages[#state.messages]
+        local prefix = "|cff69CCF0MagierRP:|r |cffFFD166Benutzung:"
+        equal(message:sub(1, #prefix), prefix, command)
+        equal(message:sub(-2), "|r", command)
+    end
+    state.command("unknown-command")
+    equal(state.messages[#state.messages],
+        "|cff69CCF0MagierRP:|r |cffFF6060Unbekannter Befehl/Zauberschluessel: UNKNOWN-COMMAND. /mrp help|r")
+    state.command("chance 50")
+    equal(app.db.textChance, 50)
+    equal(state.messages[#state.messages], "|cff69CCF0MagierRP:|r Textchance: 50")
+    equal(#state.sent, 0)
+end)
+
 test("TOC loads the private addon and login initializes saved variables", function()
     local env, app, state = newAddon()
     equal(state.loaded[1], "config/Settings.lua")
