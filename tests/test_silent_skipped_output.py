@@ -9,6 +9,6 @@ class SilentOutputTests(unittest.TestCase):
         self.assertNotIn('Notify("Kein Ambient-Text ausgegeben', source)
         self.assertIn('addon.TryText(key)', source)
         self.assertIn('addon.TryAmbient(nil, true)', source)
-        self.assertIn('Notify("Unbekannter Befehl/Zauberschluessel:', source)
+        self.assertIn('Notify(L("Unbekannter Befehl/Zauberschlüssel:', source)
 if __name__ == "__main__":
     unittest.main()
