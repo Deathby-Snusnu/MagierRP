@@ -167,7 +167,7 @@ test("command validation messages use warning and error colors", function()
     end
     state.command("unknown-command")
     equal(state.messages[#state.messages],
-        "|cff69CCF0MagierRP:|r |cffFF6060Unbekannter Befehl/Zauberschluessel: UNKNOWN-COMMAND. /mrp help|r")
+        "|cff69CCF0MagierRP:|r |cffFF6060Unbekannter Befehl/Zauberschlüssel: UNKNOWN-COMMAND. /mrp help|r")
     state.command("chance 50")
     equal(app.db.textChance, 50)
     equal(state.messages[#state.messages], "|cff69CCF0MagierRP:|r Textchance: 50")
@@ -308,7 +308,7 @@ test("slash aliases, class restriction, chance, and cooldown are enforced", func
     equal(app.TryText("FIREBALL"), false)
     state.login()
     state.command("list")
-    contains(table.concat(state.messages, "\n"), "Zauberschluessel")
+    contains(table.concat(state.messages, "\n"), "Zauberschlüssel")
     app.db.textChance = 0
     equal(app.TryText("FIREBALL"), false)
     equal(#state.sent, 0)
