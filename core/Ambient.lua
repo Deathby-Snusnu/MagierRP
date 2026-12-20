@@ -7,6 +7,8 @@
 
 local _, addon = ...
 function addon.AmbientText()
+    local personal = addon.GetLocalizedPersonalText and addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
+    if personal then return personal end
     local lang = addon.db.outputLanguage
     if not addon.availableLocales[lang] then lang = "deDE" end
     local data = addon.localeData[lang].ambient or addon.localeData.deDE.ambient
