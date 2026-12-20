@@ -91,7 +91,7 @@ local function GetKeys(mode)
     -- In the generated mage addon, spellKeys is an explicit catalog.
     if mode ~= "racial" then
         for _, key in ipairs(addon.spellKeys or {}) do Add(key) end
-        for key in pairs(addon.db.personalTexts or {}) do
+        for key in pairs(addon.GetPersonalTextKeys()) do
             if addon.HasPersonalTextKey(key) then Add(key) end
         end
     end
