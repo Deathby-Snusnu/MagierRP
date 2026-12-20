@@ -1,3 +1,5 @@
+# Changelog
+
 ## Aktueller Quellstand: 0.2.4 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -85,8 +87,6 @@ Version `0.1.5` entspricht der aktuellen TOC.
 - Rassespezifische Zauberstimmen für zehn Völker in den Bereichen Feuer, Frost und Arkane Magie erweitert, ohne Ambient-/Klassentexte anzufassen.
 - Umfang der übersetzten Zauberpools an die deutsche Sammlung angeglichen, mit Tests und dokumentierten kreativen Quellen.
 
-# Changelog
-
 ## Aktueller Quellstand
 
 - Geteilte Lizenzierung wie bei den anderen RP-Text-AddOns eingeführt:
@@ -114,4 +114,5 @@ des hier vorliegenden Codes ausgewiesen:
 - PR #4 zeigt den Hinweis für Nicht-Magier nur einmal beim Login.
 
 ## 0.1.0
+
 - Initiales Grundgerüst.

@@ -1,3 +1,5 @@
+# Readme
+
 ## Aktueller Quellstand: 0.2.4 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -47,7 +49,7 @@ Flache Listen und strukturierte Pools sind möglich. `%s` wird nur für ein gül
 ### Ambient-Steuerung (0.1.6)
 
 | Befehl | Funktion |
-|---|---|
+| --- | --- |
 | `/mrp ambient` oder `/mrp ambient test` | Manueller Test, auch bei deaktiviertem Ambient |
 | `/mrp ambient on\|off` | Automatische Vormerkungen aktivieren oder deaktivieren |
 | `/mrp ambient status` | Einstellungen und Vormerkung anzeigen |
@@ -84,12 +86,13 @@ Acht neue, selbst verfasste, musikalisch inspirierte Sprech-/Emote-Paare in **de
 
 Der normale Textchance-/Cooldown-Filter bleibt wirksam. Die Version ist in `MagierRP.toc` von **0.1.2** auf **0.1.3** erhöht, die neue `music/MusicRP.lua` steht in der TOC-Ladeliste. **RPTextStudio:** Im Entwicklungskanal wird eine neuere numerische TOC-Version auf `main` erst *nach dem Merge* erkannt. Für den stabilen Kanal ist zusätzlich ein **GitHub-Release mit Tag `v0.1.3`** erforderlich, dessen enthaltene TOC ebenfalls `0.1.3` ausweist. Ein Pull Request allein aktualisiert keinen Release; vor dem Merge/Release die Tests kontrollieren. Lokale Änderungen vor der Update-Installation sichern und die Installationsvorschau beachten.
 
-# Magier RP
+## Magier RP
 
 ## Neue freie RP-Aktionen (0.1.2)
 
 Diese sechs manuellen Textaktionen ergänzen das bestehende Zauberbuch,
 stehen aber **nicht für trainierbare WoW-Fähigkeiten**:
+
 - `ARCANE_RESEARCH`
 - `LEYLINE_SENSE`
 - `WAND_MAINTENANCE`
@@ -100,7 +103,6 @@ stehen aber **nicht für trainierbare WoW-Fähigkeiten**:
 Jeder Schlüssel hat eigenständige gesprochene Texte und /me-Handlungen
 in Deutsch, Englisch und Französisch. Alte RP-Makros, persönliche
 Texte und gespeicherte Einstellungen bleiben unverändert.
-
 
 MagierRP ist ein eigenständiges WoW-Rollenspiel-AddOn für die Klasse `MAGE`.
 Es bietet manuell aufgerufene Zauber- und Ambient-Texte in `deDE`, `enUS`
