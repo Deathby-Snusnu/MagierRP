@@ -7,16 +7,24 @@
 
 local _, addon = ...
 function addon.AmbientText()
-    local personal = addon.GetLocalizedPersonalText and addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
-    if personal then return personal end
-    local lang = addon.db.outputLanguage
-    if not addon.availableLocales[lang] then lang = "deDE" end
-    local data = addon.localeData[lang].ambient or addon.localeData.deDE.ambient
-    local _, race = UnitRace("player")
-    race = addon.NormalizeRace(race)
-    local pool = data[race] or data.NEUTRAL
-    if type(pool) ~= "table" or #pool == 0 then pool = data.NEUTRAL end
-    return pool[math.random(#pool)]
+    local function personalText()
+        local personal = addon.GetLocalizedPersonalText and addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
+        if personal then return personal end
+    end
+    local function standardText()
+        local lang = addon.db.outputLanguage
+        if not addon.availableLocales[lang] then lang = "deDE" end
+        local data = addon.localeData[lang].ambient or addon.localeData.deDE.ambient
+        local _, race = UnitRace("player")
+        race = addon.NormalizeRace(race)
+        local pool = data[race] or data.NEUTRAL
+        if type(pool) ~= "table" or #pool == 0 then pool = data.NEUTRAL end
+        return pool[math.random(#pool)]
+    end
+    if addon.SelectPersonalOrStandard then
+        return addon.SelectPersonalOrStandard(personalText, standardText)
+    end
+    return personalText() or standardText()
 end
 
 -- Timer only mark pending RP; chat is sent by an explicit player RP action.
