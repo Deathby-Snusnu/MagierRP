@@ -7,6 +7,52 @@
 
 local _, addon = ...
 
+-- A missing/invalid setting keeps the historical personal-first behavior.
+function addon.GetPersonalTextChance()
+    local chance = type(addon.db) == "table" and addon.db.personalTextChance
+    if type(chance) ~= "number" or chance ~= chance or chance < 0 or chance > 100
+        or chance ~= math.floor(chance) then return 100 end
+    return chance
+end
+
+-- Selection only: never send chat, bypass a gate or change a pool.
+-- In mixed mode, an unavailable preferred source falls back to the other.
+function addon.SelectPersonalOrStandard(personal, standard)
+    local chance = addon.GetPersonalTextChance()
+    if chance == 0 then return standard() end
+    if chance == 100 or math.random(100) <= chance then
+        local line = personal()
+        if line then return line end
+        return standard()
+    end
+    local line = standard()
+    if line then return line end
+    return personal()
+end
+
+-- Multiword command leaves existing custom PERSONAL keys callable.
+function addon.HandlePersonalChanceCommand(command, argument, slash)
+    if command ~= "personal" then return false end
+    local op, value = (argument or ""):match("^%s*(%S*)%s*(.-)%s*$")
+    if op:lower() ~= "chance" then return false end
+    if type(addon.db) ~= "table" then return true end
+    local L = addon.Console.L
+    if value ~= "" then
+        local chance = tonumber(value)
+        if not chance or chance ~= chance or chance < 0 or chance > 100
+            or chance ~= math.floor(chance) then
+            addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. slash .. " personal chance 0-100", "error")
+            return true
+        end
+        addon.db.personalTextChance = chance
+    end
+    addon.Notify(string.format(L("Persönliche Textpriorität: %d%%", "Personal text priority: %d%%",
+        "Priorité des textes personnels : %d%%"), addon.GetPersonalTextChance()))
+    return true
+end
+
+
+
 -- Protected WoW clients may return secret strings for unit names.
 -- Use a safe placeholder before comparison or text interpolation.
 local function SafeUnitName(unit)
@@ -59,34 +105,39 @@ function addon.BuildText(key)
     local entries = addon.localeData[lang] and addon.localeData[lang].texts
     local entry = (entries and entries[key]) or (addon.localeData.deDE.texts and addon.localeData.deDE.texts[key])
     local target = SelectedTarget(key)
-    local personal = addon.GetPersonalText(key, target)
-    if personal then return personal end
-    if type(entry) ~= "table" then return nil end
-    local music = addon.ChooseMusicText and addon.ChooseMusicText(key)
-    if music then return music end
-    local pool = target and entry.ziel or entry.gruppe
-    -- Give a known race its own voice on some casts; fall back to spell pool.
-    local _, race = UnitRace("player")
-    race = addon.NormalizeRace(race)
-    local racial = addon.localeData[lang] and addon.localeData[lang].racial
-    local racePool = racial and racial[race] and racial[race][key]
-    if type(racePool) == "table" and #racePool > 0 and math.random(100) <= (addon.db.racialTextChance or 40) then
-        pool = racePool
+    local function personalText()
+        local personal = addon.GetPersonalText(key, target)
+        if personal then return personal end
     end
-    if type(pool) ~= "table" or #pool == 0 then pool = entry.gruppe end
-    if type(pool) ~= "table" or #pool == 0 then return nil end
-    local line = pool[math.random(#pool)]
-    if not target and line:find("%s", 1, true) then
-        local alternatives = {}
-        for _, candidate in ipairs(entry.gruppe or {}) do
-            if type(candidate) == "string" and not candidate:find("%s", 1, true) then
-                alternatives[#alternatives + 1] = candidate
-            end
+    local function standardText()
+        if type(entry) ~= "table" then return nil end
+        local music = addon.ChooseMusicText and addon.ChooseMusicText(key)
+        if music then return music end
+        local pool = target and entry.ziel or entry.gruppe
+        -- Give a known race its own voice on some casts; fall back to spell pool.
+        local _, race = UnitRace("player")
+        race = addon.NormalizeRace(race)
+        local racial = addon.localeData[lang] and addon.localeData[lang].racial
+        local racePool = racial and racial[race] and racial[race][key]
+        if type(racePool) == "table" and #racePool > 0 and math.random(100) <= (addon.db.racialTextChance or 40) then
+            pool = racePool
         end
-        if #alternatives == 0 then return nil end
-        line = alternatives[math.random(#alternatives)]
+        if type(pool) ~= "table" or #pool == 0 then pool = entry.gruppe end
+        if type(pool) ~= "table" or #pool == 0 then return nil end
+        local line = pool[math.random(#pool)]
+        if not target and line:find("%s", 1, true) then
+            local alternatives = {}
+            for _, candidate in ipairs(entry.gruppe or {}) do
+                if type(candidate) == "string" and not candidate:find("%s", 1, true) then
+                    alternatives[#alternatives + 1] = candidate
+                end
+            end
+            if #alternatives == 0 then return nil end
+            line = alternatives[math.random(#alternatives)]
+        end
+        return line:gsub("%%([%%s])", function(token)
+            return token == "%" and "%" or (target or "")
+        end)
     end
-    return line:gsub("%%([%%s])", function(token)
-        return token == "%" and "%" or (target or "")
-    end)
+    return addon.SelectPersonalOrStandard(personalText, standardText)
 end

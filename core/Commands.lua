@@ -18,6 +18,7 @@ addon.Notify = Notify
 
 local function ShowHelp()
     addon.CommandHelp("/mrp")
+    Notify("/mrp personal chance [0-100]")
     Notify(L("Befehle (auch /magierrp):", "Commands (also /magierrp):", "Commandes (aussi /magierrp) :"))
     Notify(L("/mrp | /mrp help - diese Hilfe", "/mrp | /mrp help - show this help", "/mrp | /mrp help - afficher cette aide"))
     Notify(L("/mrp status - Einstellungen anzeigen", "/mrp status - show settings", "/mrp status - afficher les réglages"))
@@ -231,6 +232,7 @@ SlashCmdList["MAGIERRP"] = function(message)
         Notify(L("Noch nicht initialisiert. Bitte nach dem Login erneut versuchen.", "Not initialized yet. Try again after login.", "Pas encore initialisé. Réessayez après connexion."))
         return
     end
+    if addon.HandlePersonalChanceCommand and addon.HandlePersonalChanceCommand(action, argument, "/mrp") then return end
     if addon.HandleCommandQuery(action, argument, "/mrp") then return end
     if action == "help" or action == "?" then ShowHelp()
     elseif action == "status" then addon.CommandStatus()
